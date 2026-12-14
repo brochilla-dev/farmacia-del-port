@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   MapPin,
   Clock,
@@ -82,17 +83,18 @@ export function HeroSection() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-warm p-8 shadow-sm sm:p-10">
-            <div className="aspect-[4/3] w-full rounded-2xl border-2 border-dashed border-primary/25 bg-white/70 p-6 flex flex-col items-center justify-center text-center">
-              <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary-dark">
-                Espacio para foto principal
-              </span>
-              <p className="mt-3 text-sm font-medium text-foreground/80">
-                Aquí irá una fotografía luminosa de la fachada o del equipo de{" "}
-                {PHARMACY_INFO.name} en Dénia.
-              </p>
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-warm p-4 shadow-sm sm:p-5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white">
+              <Image
+                src="/WhatsApp Image 2026-12-14 at 13.30.16.jpeg"
+                alt="Fachada de Farmacia Del Port en C/ del Marqués de Campo, 66, Dénia"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
             </div>
-            <div className="mt-5 flex items-center justify-between rounded-2xl bg-white p-4 shadow-xs">
+            <div className="mt-4 flex items-center justify-between rounded-2xl bg-white p-4 shadow-xs">
               <div>
                 <p className="text-xs font-medium text-foreground/60">
                   ¿Necesitas llegar ahora?

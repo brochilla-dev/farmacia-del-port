@@ -64,7 +64,7 @@ export const PHARMACY_INFO = {
     "https://maps.google.com/maps?q=C%2F+del+Marqu%C3%A9s+de+Campo%2C+66%2C+03700+D%C3%A9nia%2C+Alicante&t=&z=17&ie=UTF8&iwloc=&output=embed",
   instagramUrl: "https://www.instagram.com/farmaciaelportdenia_/",
   instagramHandle: "@farmaciaelportdenia_",
-  legalHolder: "Titular de Farmacia Del Port (Pendiente de completar)",
+  legalHolder: "Ldo. J. Ignacio Catalá Marrades (Col. 10495)",
   nif: "00000000X (Pendiente)",
 };
 
@@ -165,10 +165,10 @@ export const SERVICES: ServiceItem[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "titular",
-    name: "Nombre del Titular",
-    role: "Farmacéutico Titular",
+    name: "J. Ignacio Catalá Marrades",
+    role: "Farmacéutico Titular · Col. 10495",
     bio: "Al frente de Farmacia Del Port, comprometido con ofrecer un consejo sanitario cercano y de confianza en Dénia.",
-    initials: "FP",
+    initials: "IC",
   },
   {
     id: "adjunta-1",
@@ -188,34 +188,82 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const SPACE_GALLERY: SpacePhoto[] = [
   {
-    id: "fachada",
-    title: "Nuestra fachada en Dénia",
-    caption: "Espacio accesible y luminoso junto a la zona del puerto.",
+    id: "fachada-principal",
+    title: "Entrada principal · C/ del Marqués de Campo",
+    caption:
+      "Nuestra fachada principal en pleno centro de Dénia, amplia y luminosa.",
+    image: "/WhatsApp Image 2026-12-14 at 13.30.16.jpeg",
   },
   {
-    id: "mostrador",
-    title: "Zona de atención farmacéutica",
-    caption: "Trato cercano y privacidad para resolver cualquier consulta.",
+    id: "fachada-cruz",
+    title: "Acceso directo desde Marqués de Campo",
+    caption: "Puerta automática accesible y escaparate de temporada.",
+    image: "/WhatsApp Image 2026-12-14 at 13.29.24.jpeg",
   },
   {
-    id: "dermo",
-    title: "Rincón de dermocosmética",
-    caption: "Selección cuidada de marcas dermatológicas y solares.",
+    id: "segunda-entrada",
+    title: "Segunda entrada · Acceso rápido",
+    caption:
+      "Segunda puerta con zona reservada para usuarios de la farmacia (máx. 15 min).",
+    image: "/WhatsApp Image 2026-12-14 at 13.37.16.jpeg",
   },
   {
-    id: "infantil",
-    title: "Área infantil y bienestar",
-    caption: "Productos pensados para el cuidado diario de toda la familia.",
+    id: "escaparate",
+    title: "Escaparate y atención personalizada",
+    caption: "Escaparate cuidado con selección de dermocosmética y regalos.",
+    image: "/WhatsApp Image 2026-12-14 at 13.30.31.jpeg",
+  },
+  {
+    id: "dermocosmetica",
+    title: "Zona de Dermocosmética",
+    caption:
+      "Amplia selección de tratamientos faciales con marcas líderes como SkinCeuticals e ISDIN.",
+    image: "/WhatsApp Image 2026-12-14 at 13.31.38.jpeg",
+  },
+  {
+    id: "ortopedia-infantil",
+    title: "Ortopedia e Infantil",
+    caption:
+      "Todo para el cuidado del bebé, alimentación infantil, puericultura y ortopedia.",
+    image: "/WhatsApp Image 2026-12-14 at 13.31.25.jpeg",
+  },
+  {
+    id: "solares",
+    title: "Solares y Fitoterapia",
+    caption:
+      "Fotoprotección para todo el año y aceites esenciales / fitoterapia natural.",
+    image: "/WhatsApp Image 2026-12-14 at 13.36.28.jpeg",
+  },
+  {
+    id: "dental",
+    title: "Salud Bucodental",
+    caption:
+      "Higiene oral especializada para adultos y niños con asesoramiento farmacéutico.",
+    image: "/WhatsApp Image 2026-12-14 at 13.35.33.jpeg",
+  },
+  {
+    id: "nutricion-bienestar",
+    title: "Nutrición, Deporte y Bienestar",
+    caption:
+      "Complementos nutricionales, vitaminas, cuidado capilar y punto de consulta.",
+    image: "/WhatsApp Image 2026-12-14 at 13.35.07.jpeg",
+  },
+  {
+    id: "interior-pilar",
+    title: "Nuestro interior",
+    caption:
+      "Espacio moderno y acogedor pensado para que tu visita sea cómoda.",
+    image: "/WhatsApp Image 2026-12-14 at 13.31.01.jpeg",
   },
 ];
 
 export const BRANDS: BrandItem[] = [
+  { id: "skinceuticals", name: "SkinCeuticals", category: "Alta dermocosmética" },
   { id: "isdin", name: "ISDIN", category: "Fotoprotección y piel" },
+  { id: "cantabria", name: "Cantabria Labs / Heliocare", category: "Dermatología y solar" },
   { id: "laroche", name: "La Roche-Posay", category: "Dermocosmética" },
   { id: "avene", name: "Eau Thermale Avène", category: "Pieles sensibles" },
   { id: "caudalie", name: "Caudalie", category: "Cosmética natural" },
-  { id: "bioderma", name: "Bioderma", category: "Biología dermatológica" },
-  { id: "vichy", name: "Vichy", category: "Cuidado facial y capilar" },
-  { id: "martiderm", name: "MartiDerm", category: "Fórmulas dermatológicas" },
-  { id: "cinfa", name: "Cinfa / Ns", category: "Salud y nutrición" },
+  { id: "pranarom", name: "Pranarôm", category: "Aromaterapia y fitoterapia" },
+  { id: "suavinex", name: "Suavinex", category: "Cuidado infantil" },
 ];
