@@ -1,6 +1,27 @@
 import Image from "next/image";
-import { Users } from "lucide-react";
+import { Users, HeartHandshake, ShieldCheck, MapPin } from "lucide-react";
 import { PHARMACY_INFO, TEAM_MEMBERS } from "@/data/pharmacy";
+
+const VALUES = [
+  {
+    icon: HeartHandshake,
+    title: "Trato cercano y familiar",
+    description:
+      "Te escuchamos con calma para darte una recomendación clara, honesta y adaptada a lo que necesitas.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Rigor farmacéutico",
+    description:
+      "Equipo titulado y especializado en atención farmacéutica, dermocosmética, ortopedia e infantil.",
+  },
+  {
+    icon: MapPin,
+    title: "En el corazón de Dénia",
+    description:
+      "Dos accesos cómodos en C/ del Marqués de Campo, 66 y horario amplio de lunes a domingo.",
+  },
+];
 
 export function AboutAndTeamSection() {
   return (
@@ -27,16 +48,28 @@ export function AboutAndTeamSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border shadow-sm">
-              <Image
-                src="/images/espacio/neon-farmacia-del-port.jpeg"
-                alt="Rótulo luminoso de Farmacia Del Port sobre muro vegetal"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+          <div className="grid gap-4 lg:col-span-6">
+            {VALUES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 shadow-xs"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-foreground/75">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
