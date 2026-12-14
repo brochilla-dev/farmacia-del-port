@@ -29,7 +29,7 @@ export function Logo({ className = "", compact = false }: LogoProps) {
           </svg>
         </div>
         {!compact && (
-          <span className="mt-0.5 self-start pl-[3.45rem] text-[0.7rem] font-medium tracking-wide text-foreground/85">
+          <span className="-mt-0.5 self-start pl-[2.85rem] text-[0.7rem] font-medium tracking-wide text-foreground/85">
             farmàcia
           </span>
         )}
