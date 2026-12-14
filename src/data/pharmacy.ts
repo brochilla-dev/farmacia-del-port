@@ -191,9 +191,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "manu",
     name: "Manu",
     role: "Gestión y Administración",
-    bio: "Encargada de la gestión diaria, administración y coordinación para que todo funcione a la perfección en la farmacia.",
+    bio: "Experta en dermocosmética y nutricosmética. Especialista en menopausia y salud hormonal.",
     initials: "MA",
-    image: "/images/equipo/equipo-manu.jpeg",
+    image: "/images/equipo/equipo-manu.jpg",
   },
   {
     id: "carolina-durva",
