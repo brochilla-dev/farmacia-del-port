@@ -17,7 +17,7 @@ export function HeroSection() {
       className="relative overflow-hidden bg-gradient-to-b from-surface to-white py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
+        <div className="space-y-6 text-center lg:col-span-7 lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-primary shadow-xs">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>C/ del Marqués de Campo, 66 · Dénia</span>
@@ -28,13 +28,13 @@ export function HeroSection() {
             <span className="text-primary">{PHARMACY_INFO.name}</span>
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-foreground/75 sm:text-lg">
+          <p className="mx-auto max-w-xl text-base leading-relaxed text-foreground/75 sm:text-lg lg:mx-0">
             {PHARMACY_INFO.description} Consulta nuestras promociones vigentes,
             conoce al equipo y escríbenos para resolver dudas o preparar tu
             encargo para recoger en farmacia.
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
             <Link
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
@@ -51,7 +51,7 @@ export function HeroSection() {
             <InstagramButton className="px-5 py-3.5 text-sm" />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 pt-4 text-left sm:grid-cols-3">
             <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white/80 p-3 text-xs">
               <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               <div>

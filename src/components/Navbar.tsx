@@ -14,8 +14,6 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <div className="w-10 lg:hidden" aria-hidden="true" />
-
         <Link
           href="/"
           aria-label={PHARMACY_INFO.name}
