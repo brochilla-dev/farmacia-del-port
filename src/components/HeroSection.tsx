@@ -48,7 +48,7 @@ export function HeroSection() {
               href="/ofertas"
               className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
             >
-              Ver ofertas y rebajas
+              Ver promociones y ofertas
             </Link>
             <InstagramButton className="px-5 py-3.5 text-sm" />
           </div>

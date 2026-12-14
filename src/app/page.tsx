@@ -13,7 +13,7 @@ import { HeroSection } from "@/components/HeroSection";
 
 const HOME_CARDS = [
   {
-    title: "Rebajas y Ofertas",
+    title: "Promociones y Ofertas",
     description:
       "Promociones de temporada, packs de ahorro y dermocosmética para recoger en farmacia.",
     href: "/ofertas",

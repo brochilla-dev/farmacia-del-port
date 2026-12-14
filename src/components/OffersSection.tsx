@@ -29,7 +29,7 @@ export function OffersSection() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
               <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-              Rebajas y promociones
+              Promociones y ofertas
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Ofertas destacadas en farmacia
