@@ -22,6 +22,11 @@ export const metadata: Metadata = {
     template: `%s | ${PHARMACY_INFO.name}`,
   },
   description: PHARMACY_INFO.description,
+  icons: {
+    icon: [{ url: "/cruz-farmacia.svg", type: "image/svg+xml" }],
+    shortcut: "/cruz-farmacia.svg",
+    apple: "/cruz-farmacia.svg",
+  },
   keywords: [
     "Farmacia Del Port",
     "Farmacia en Dénia",
