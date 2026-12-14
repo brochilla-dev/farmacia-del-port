@@ -47,6 +47,7 @@ export interface BrandItem {
   subtitle: string;
   monogram: string;
   accentColor: string;
+  logo: string;
 }
 
 export const PHARMACY_INFO = {
@@ -317,6 +318,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Alta cosmética médico-estética y antioxidantes",
     monogram: "SC",
     accentColor: "#111817",
+    logo: "/images/marcas/skinceuticals.png",
   },
   {
     id: "isdin",
@@ -325,6 +327,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Fotoprotección, cuidado facial y corporal",
     monogram: "IS",
     accentColor: "#0d8a72",
+    logo: "/images/marcas/isdin.png",
   },
   {
     id: "cantabria",
@@ -333,6 +336,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Fotoprotección oral y tópica, Endocare",
     monogram: "CL",
     accentColor: "#d97706",
+    logo: "/images/marcas/cantabria.png",
   },
   {
     id: "avene",
@@ -341,6 +345,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Cuidado dermatológico para pieles sensibles",
     monogram: "AV",
     accentColor: "#e11d48",
+    logo: "/images/marcas/avene.png",
   },
   {
     id: "caudalie",
@@ -349,6 +354,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Cosmética natural y tratamientos faciales",
     monogram: "CA",
     accentColor: "#7c3aed",
+    logo: "/images/marcas/caudalie.png",
   },
   {
     id: "pranarom",
@@ -357,6 +363,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Aromaterapia científica y aceites esenciales",
     monogram: "PR",
     accentColor: "#059669",
+    logo: "/images/marcas/pranarom.png",
   },
   {
     id: "suavinex",
@@ -365,6 +372,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Puericultura, biberones, chupetes y cosmética bebé",
     monogram: "SX",
     accentColor: "#0284c7",
+    logo: "/images/marcas/suavinex.png",
   },
   {
     id: "mushie",
@@ -373,6 +381,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Menaje y accesorios de diseño para bebés",
     monogram: "MU",
     accentColor: "#b45309",
+    logo: "/images/marcas/mushie.png",
   },
   {
     id: "vitis",
@@ -381,6 +390,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Higiene bucodental diaria y encías",
     monogram: "VT",
     accentColor: "#0f766e",
+    logo: "/images/marcas/vitis.png",
   },
   {
     id: "oralb",
@@ -389,6 +399,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Cepillos eléctricos y cuidado dental avanzado",
     monogram: "OB",
     accentColor: "#2563eb",
+    logo: "/images/marcas/oralb.png",
   },
   {
     id: "epaplus",
@@ -397,6 +408,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Colágeno, articulaciones y nutrición deportiva",
     monogram: "EP",
     accentColor: "#16a34a",
+    logo: "/images/marcas/epaplus.png",
   },
   {
     id: "vitry",
@@ -405,6 +417,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Manicura, pedicura y accesorios de belleza",
     monogram: "VY",
     accentColor: "#334155",
+    logo: "/images/marcas/vitry.png",
   },
   {
     id: "zarbees",
@@ -413,6 +426,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Jarabes y bienestar natural para garganta e inmunidad",
     monogram: "ZB",
     accentColor: "#ca8a04",
+    logo: "/images/marcas/zarbees.png",
   },
   {
     id: "bion3",
@@ -421,6 +435,7 @@ export const BRANDS: BrandItem[] = [
     subtitle: "Probióticos, vitaminas y defensas diarias",
     monogram: "B3",
     accentColor: "#dc2626",
+    logo: "/images/marcas/bion3.png",
   },
 ];
 

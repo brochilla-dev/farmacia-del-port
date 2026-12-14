@@ -97,12 +97,14 @@ export function BrandsSection() {
               key={brand.id}
               className="flex items-start gap-3.5 rounded-2xl border border-border bg-surface/40 p-5 transition-colors hover:border-primary/40 hover:bg-white hover:shadow-xs"
             >
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white shadow-xs"
-                style={{ backgroundColor: brand.accentColor }}
-                aria-hidden="true"
-              >
-                {brand.monogram}
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white p-1.5 shadow-xs">
+                <Image
+                  src={brand.logo}
+                  alt={`Logo de ${brand.name}`}
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 object-contain"
+                />
               </span>
               <div className="min-w-0">
                 <h3 className="font-bold leading-snug text-foreground">
