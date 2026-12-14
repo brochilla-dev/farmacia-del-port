@@ -17,6 +17,7 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.farmaciadelportdenia.es"),
   title: {
     default: `${PHARMACY_INFO.name} · Dénia | Tu farmacia de confianza`,
     template: `%s | ${PHARMACY_INFO.name}`,

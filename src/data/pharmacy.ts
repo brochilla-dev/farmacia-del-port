@@ -176,20 +176,39 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Farmacéutico Titular · Col. 10495",
     bio: "Al frente de Farmacia Del Port, comprometido con ofrecer un consejo sanitario cercano y de confianza en Dénia.",
     initials: "IC",
+    image: "/images/equipo/titular-ignacio-catala.jpeg",
   },
   {
-    id: "adjunta-1",
-    name: "Farmacéutica / Adjunta",
-    role: "Especialista en Dermocosmética",
-    bio: "Encargada del área de cuidado de la piel, rutinas faciales y fotoprotección personalizada.",
-    initials: "FD",
+    id: "manu",
+    name: "Manu",
+    role: "Gestión y Administración",
+    bio: "Encargada de la gestión diaria, administración y coordinación para que todo funcione a la perfección en la farmacia.",
+    initials: "MA",
+    image: "/images/equipo/equipo-manu.jpeg",
   },
   {
-    id: "tecnico-1",
-    name: "Técnico en Farmacia",
-    role: "Atención al Público y Encargos",
-    bio: "Gestión ágil de encargos, parafarmacia y atención diaria en mostrador.",
-    initials: "TF",
+    id: "equipo-3",
+    name: "Equipo de Farmacia",
+    role: "Atención Farmacéutica",
+    bio: "Asesoramiento cercano en mostrador, dermocosmética y cuidado diario del paciente.",
+    initials: "FP",
+    image: "/images/equipo/equipo-miembro-3.jpeg",
+  },
+  {
+    id: "equipo-4",
+    name: "Equipo de Farmacia",
+    role: "Dispensación y Consejo",
+    bio: "Atención farmacéutica personalizada y seguimiento de tratamientos en Dénia.",
+    initials: "FP",
+    image: "/images/equipo/equipo-miembro-4.jpeg",
+  },
+  {
+    id: "equipo-5",
+    name: "Equipo de Farmacia",
+    role: "Atención al Público y Ortopedia",
+    bio: "Asesoramiento en ortopedia, cuidado infantil y bienestar para toda la familia.",
+    initials: "FP",
+    image: "/images/equipo/equipo-miembro-5.jpeg",
   },
 ];
 
@@ -273,6 +292,20 @@ export const SPACE_GALLERY: SpacePhoto[] = [
     caption:
       "Espacio moderno y acogedor pensado para que tu visita sea cómoda.",
     image: "/images/espacio/interior-pilar-peluches.jpeg",
+  },
+  {
+    id: "solares-zarbees",
+    title: "Zona de Solares y Bienestar Natural",
+    caption:
+      "Amplia selección de fotoprotección, fitoterapia y bienestar diario.",
+    image: "/images/espacio/solares-zarbees.jpeg",
+  },
+  {
+    id: "dental-detalle",
+    title: "Cuidado Bucodental Especializado",
+    caption:
+      "Primeras marcas en cepillos, colutorios y pastas dentales.",
+    image: "/images/espacio/dental-detalle-marcas.jpeg",
   },
 ];
 
