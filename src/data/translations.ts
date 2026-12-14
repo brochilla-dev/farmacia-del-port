@@ -965,28 +965,28 @@ export const REVIEWS_TEXT: Record<
     errorMissingStars: "Por favor, selecciona entre 1 y 5 estrellas.",
     initialReviews: [
       {
-        id: "rev-1",
-        author: "Elena M.",
+        id: "rev-nacho",
+        author: "Nacho Catala Broseta",
         rating: 5,
         comment:
-          "Trato excelente y muy cercano. Me asesoraron genial con la rutina facial y tienen marcas buenísimas.",
-        date: "Hace 2 semanas",
+          "Muy buena experiencia en Farmacia del Port. Me atendió Manu y el trato fue excelente: súper amable, atenta y resolvió todas mis dudas con mucha paciencia. Totalmente recomendable.",
+        date: "Reciente",
       },
       {
-        id: "rev-2",
-        author: "Carlos R.",
+        id: "rev-huerta",
+        author: "Huerta",
         rating: 5,
         comment:
-          "La comodidad de tener entrada por Marqués de Campo y por la calle de atrás con zona rápida es un diez.",
-        date: "Hace 1 mes",
+          "Experiencia excelente! Servicio profesional y agradable.",
+        date: "Hace 2 meses",
       },
       {
-        id: "rev-3",
-        author: "Sarah W.",
+        id: "rev-valentina",
+        author: "Валентина Середіна",
         rating: 5,
         comment:
-          "Very helpful and kind staff who speak English clearly. Great selection of sunscreens and skincare.",
-        date: "Hace 1 mes",
+          "Muy profesionales y atentos. Se toman el tiempo de escucharte, analizar tu caso y ofrecerte el mejor asesoramiento. Un trato cercano y de confianza.",
+        date: "Hace 7 meses",
       },
     ],
   },
@@ -1015,28 +1015,27 @@ export const REVIEWS_TEXT: Record<
     errorMissingStars: "Please select between 1 and 5 stars.",
     initialReviews: [
       {
-        id: "rev-1",
-        author: "Elena M.",
+        id: "rev-nacho",
+        author: "Nacho Catala Broseta",
         rating: 5,
         comment:
-          "Excellent, warm service. They gave me great advice for my facial skincare routine and stock top brands.",
-        date: "2 weeks ago",
+          "Great experience at Farmacia del Port. Manu looked after me and the service was excellent: super kind, attentive and answered all my questions with great patience. Highly recommended.",
+        date: "Recent",
       },
       {
-        id: "rev-2",
-        author: "Carlos R.",
+        id: "rev-huerta",
+        author: "Huerta",
         rating: 5,
-        comment:
-          "Having both the Marqués de Campo entrance and the back street quick-stop entrance is super convenient.",
-        date: "1 month ago",
+        comment: "Excellent experience! Professional and friendly service.",
+        date: "2 months ago",
       },
       {
-        id: "rev-3",
-        author: "Sarah W.",
+        id: "rev-valentina",
+        author: "Валентина Середіна",
         rating: 5,
         comment:
-          "Very helpful and kind staff who speak English clearly. Great selection of sunscreens and skincare.",
-        date: "1 month ago",
+          "Very professional and attentive. They take the time to listen, analyse your case and offer the best advice. Warm, trustworthy care.",
+        date: "7 months ago",
       },
     ],
   },

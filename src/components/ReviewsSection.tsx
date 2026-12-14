@@ -11,13 +11,13 @@ const STORAGE_KEY = "fdp-user-reviews";
 const REVIEWS_EVENT = "fdp-reviews-change";
 const EMPTY_REVIEWS: ReviewItem[] = [];
 
-// Base de reseñas históricas para la estadística
+// Base de reseñas reales de Google (20 reseñas · 3,8 de media)
 const BASE_COUNTS: Record<number, number> = {
-  5: 108,
-  4: 12,
-  3: 2,
+  5: 14,
+  4: 0,
+  3: 0,
   2: 0,
-  1: 0,
+  1: 6,
 };
 
 let cachedRaw: string | null = null;
