@@ -905,3 +905,139 @@ export const FOOTER_TEXT: Record<
     cookies: "Cookie policy",
   },
 };
+
+export interface ReviewItem {
+  id: string;
+  author: string;
+  rating: number;
+  comment: string;
+  date: string;
+}
+
+export const REVIEWS_TEXT: Record<
+  Lang,
+  {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    outOf: string;
+    basedOn: string;
+    reviewsWord: string;
+    googleButton: string;
+    formTitle: string;
+    formSubtitle: string;
+    starsLabel: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    commentLabel: string;
+    commentPlaceholder: string;
+    privacyBefore: string;
+    privacyLink: string;
+    submitIdle: string;
+    submitLoading: string;
+    successMessage: string;
+    errorMissingStars: string;
+    initialReviews: ReviewItem[];
+  }
+> = {
+  es: {
+    eyebrow: "Opiniones verificadas",
+    heading: "Valoraciones de nuestros clientes",
+    subtitle:
+      "Tu opinión nos ayuda a seguir mejorando cada día en Dénia. Consulta nuestra puntuación o déjanos tu valoración.",
+    outOf: "de 5",
+    basedOn: "Basado en",
+    reviewsWord: "valoraciones",
+    googleButton: "Valorar también en Google",
+    formTitle: "Valora tu experiencia",
+    formSubtitle: "Cuéntanos cómo te hemos atendido en Farmacia Del Port.",
+    starsLabel: "Tu puntuación *",
+    nameLabel: "Tu nombre *",
+    namePlaceholder: "Ej. Laura G.",
+    commentLabel: "Tu opinión *",
+    commentPlaceholder: "¿Qué te ha parecido nuestra atención?",
+    privacyBefore: "Acepto la",
+    privacyLink: "Política de Privacidad",
+    submitIdle: "Enviar valoración",
+    submitLoading: "Enviando...",
+    successMessage:
+      "¡Muchas gracias por tu valoración! Ya se ha sumado a nuestras estadísticas.",
+    errorMissingStars: "Por favor, selecciona entre 1 y 5 estrellas.",
+    initialReviews: [
+      {
+        id: "rev-1",
+        author: "Elena M.",
+        rating: 5,
+        comment:
+          "Trato excelente y muy cercano. Me asesoraron genial con la rutina facial y tienen marcas buenísimas.",
+        date: "Hace 2 semanas",
+      },
+      {
+        id: "rev-2",
+        author: "Carlos R.",
+        rating: 5,
+        comment:
+          "La comodidad de tener entrada por Marqués de Campo y por la calle de atrás con zona rápida es un diez.",
+        date: "Hace 1 mes",
+      },
+      {
+        id: "rev-3",
+        author: "Sarah W.",
+        rating: 5,
+        comment:
+          "Very helpful and kind staff who speak English clearly. Great selection of sunscreens and skincare.",
+        date: "Hace 1 mes",
+      },
+    ],
+  },
+  en: {
+    eyebrow: "Customer feedback",
+    heading: "Our customer ratings",
+    subtitle:
+      "Your feedback helps us improve every day in Dénia. See our overall rating or leave us your review.",
+    outOf: "out of 5",
+    basedOn: "Based on",
+    reviewsWord: "reviews",
+    googleButton: "Also review us on Google",
+    formTitle: "Rate your experience",
+    formSubtitle: "Tell us about your visit to Farmacia Del Port.",
+    starsLabel: "Your rating *",
+    nameLabel: "Your name *",
+    namePlaceholder: "e.g. Sarah W.",
+    commentLabel: "Your review *",
+    commentPlaceholder: "How was our service?",
+    privacyBefore: "I accept the",
+    privacyLink: "Privacy Policy",
+    submitIdle: "Submit review",
+    submitLoading: "Sending...",
+    successMessage:
+      "Thank you so much for your review! It has been added to our ratings.",
+    errorMissingStars: "Please select between 1 and 5 stars.",
+    initialReviews: [
+      {
+        id: "rev-1",
+        author: "Elena M.",
+        rating: 5,
+        comment:
+          "Excellent, warm service. They gave me great advice for my facial skincare routine and stock top brands.",
+        date: "2 weeks ago",
+      },
+      {
+        id: "rev-2",
+        author: "Carlos R.",
+        rating: 5,
+        comment:
+          "Having both the Marqués de Campo entrance and the back street quick-stop entrance is super convenient.",
+        date: "1 month ago",
+      },
+      {
+        id: "rev-3",
+        author: "Sarah W.",
+        rating: 5,
+        comment:
+          "Very helpful and kind staff who speak English clearly. Great selection of sunscreens and skincare.",
+        date: "1 month ago",
+      },
+    ],
+  },
+};

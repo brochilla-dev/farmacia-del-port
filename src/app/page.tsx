@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { HeroSection } from "@/components/HeroSection";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { HOME_TEXT } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -77,6 +78,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ReviewsSection />
     </PageShell>
   );
 }
