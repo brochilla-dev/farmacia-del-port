@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Stethoscope,
   Sparkles,
@@ -7,6 +9,8 @@ import {
   Apple,
 } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/pharmacy";
+import { SERVICES_TEXT } from "@/data/translations";
+import { useLanguage } from "@/context/LanguageContext";
 
 const ICON_MAP: Record<ServiceItem["iconName"], typeof Stethoscope> = {
   Stethoscope,
@@ -18,25 +22,26 @@ const ICON_MAP: Record<ServiceItem["iconName"], typeof Stethoscope> = {
 };
 
 export function ServicesSection() {
+  const { lang } = useLanguage();
+  const t = SERVICES_TEXT[lang];
+
   return (
     <section id="servicios" className="bg-surface py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Servicios farmacéuticos
+            {t.eyebrow}
           </span>
           <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Cómo te ayudamos cada día
+            {t.heading}
           </h2>
-          <p className="mt-2 text-base text-foreground/75">
-            Más allá de la dispensación, te acompañamos en tu bienestar con
-            servicios personalizados en nuestra farmacia de Dénia.
-          </p>
+          <p className="mt-2 text-base text-foreground/75">{t.subtitle}</p>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => {
             const Icon = ICON_MAP[service.iconName];
+            const tr = t.items[service.id];
             return (
               <div
                 key={service.id}
@@ -46,10 +51,10 @@ export function ServicesSection() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-foreground">
-                  {service.title}
+                  {tr?.title ?? service.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-                  {service.description}
+                  {tr?.description ?? service.description}
                 </p>
               </div>
             );

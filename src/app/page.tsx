@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Tag,
@@ -10,53 +12,22 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { HeroSection } from "@/components/HeroSection";
+import { HOME_TEXT } from "@/data/translations";
+import { useLanguage } from "@/context/LanguageContext";
 
-const HOME_CARDS = [
-  {
-    title: "Promociones y Ofertas",
-    description:
-      "Promociones de temporada, packs de ahorro y dermocosmética para recoger en farmacia.",
-    href: "/ofertas",
-    icon: Tag,
-  },
-  {
-    title: "Servicios Farmacéuticos",
-    description:
-      "Atención personalizada, consejo dermocosmético, SPD, control de tensión y nutrición.",
-    href: "/servicios",
-    icon: Stethoscope,
-  },
-  {
-    title: "Nuestro Espacio",
-    description:
-      "Recorre nuestras instalaciones en C/ del Marqués de Campo, 66, en Dénia.",
-    href: "/espacio",
-    icon: Camera,
-  },
-  {
-    title: "Sobre Nosotros y Equipo",
-    description:
-      "Conoce al equipo de Farmacia Del Port y nuestra forma cercana de cuidar tu salud.",
-    href: "/nosotros",
-    icon: Users,
-  },
-  {
-    title: "Marcas de Confianza",
-    description:
-      "Laboratorios líderes en dermocosmética, fotoprotección y bienestar diario.",
-    href: "/marcas",
-    icon: Award,
-  },
-  {
-    title: "Contacto y Encargos",
-    description:
-      "Escríbenos tus dudas o encarga un producto para recogerlo sin esperas.",
-    href: "/contacto",
-    icon: Mail,
-  },
-];
+const ICON_BY_HREF: Record<string, typeof Tag> = {
+  "/ofertas": Tag,
+  "/servicios": Stethoscope,
+  "/espacio": Camera,
+  "/nosotros": Users,
+  "/marcas": Award,
+  "/contacto": Mail,
+};
 
 export default function HomePage() {
+  const { lang } = useLanguage();
+  const t = HOME_TEXT[lang];
+
   return (
     <PageShell>
       <HeroSection />
@@ -65,20 +36,17 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Descubre la farmacia
+              {t.eyebrow}
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              ¿Qué estás buscando hoy?
+              {t.heading}
             </h2>
-            <p className="mt-2 text-base text-foreground/75">
-              Navega por cada apartado para conocer nuestras promociones,
-              servicios, equipo o ponerte en contacto directo con nosotros.
-            </p>
+            <p className="mt-2 text-base text-foreground/75">{t.subtitle}</p>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {HOME_CARDS.map((card) => {
-              const Icon = card.icon;
+            {t.cards.map((card) => {
+              const Icon = ICON_BY_HREF[card.href] ?? Tag;
               return (
                 <Link
                   key={card.href}
@@ -97,7 +65,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                    Ir a {card.title.toLowerCase()}
+                    {t.goPrefix} {card.title.toLowerCase()}
                     <ArrowRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"

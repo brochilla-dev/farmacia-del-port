@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, ArrowRight } from "lucide-react";
 import { BRANDS, BRAND_CORNERS, type BrandItem } from "@/data/pharmacy";
+import { BRANDS_TEXT } from "@/data/translations";
+import { useLanguage } from "@/context/LanguageContext";
 
 const CATEGORIES: Array<"Todas" | BrandItem["category"]> = [
   "Todas",
@@ -17,6 +19,8 @@ const CATEGORIES: Array<"Todas" | BrandItem["category"]> = [
 export function BrandsSection() {
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>("Todas");
+  const { lang } = useLanguage();
+  const t = BRANDS_TEXT[lang];
 
   const filteredBrands =
     selectedCategory === "Todas"
@@ -29,50 +33,49 @@ export function BrandsSection() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
-            Laboratorios en farmacia
+            {t.eyebrow}
           </span>
           <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Marcas con las que trabajamos
+            {t.heading}
           </h2>
-          <p className="mt-2 text-base text-foreground/75">
-            Seleccionamos laboratorios líderes en dermocosmética, fotoprotección,
-            salud bucodental, infantil y nutrición, disponibles directamente en
-            nuestros lineales de Dénia.
-          </p>
+          <p className="mt-2 text-base text-foreground/75">{t.subtitle}</p>
         </div>
 
-        {/* Galería real de los lineales de marcas */}
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BRAND_CORNERS.map((corner) => (
-            <div
-              key={corner.id}
-              className="group overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-xs"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border">
-                <Image
-                  src={corner.image}
-                  alt={corner.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+          {BRAND_CORNERS.map((corner) => {
+            const title = t.corners[corner.id]?.title ?? corner.title;
+            return (
+              <div
+                key={corner.id}
+                className="group overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-xs"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border">
+                  <Image
+                    src={corner.image}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="text-sm font-bold text-foreground">{title}</h3>
+                  <p className="mt-1 text-xs text-foreground/70">
+                    {corner.brands}
+                  </p>
+                </div>
               </div>
-              <div className="p-4">
-                <h3 className="text-sm font-bold text-foreground">
-                  {corner.title}
-                </h3>
-                <p className="mt-1 text-xs text-foreground/70">
-                  {corner.brands}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Filtro por categoría */}
         <div className="mt-12 flex flex-wrap justify-center gap-2">
           {CATEGORIES.map((category) => {
             const active = selectedCategory === category;
+            const label =
+              category === "Todas"
+                ? t.allLabel
+                : (t.categories[category] ?? category);
             return (
               <button
                 key={category}
@@ -84,13 +87,12 @@ export function BrandsSection() {
                     : "border border-border bg-surface text-foreground/80 hover:bg-primary/10 hover:text-primary"
                 }`}
               >
-                {category}
+                {label}
               </button>
             );
           })}
         </div>
 
-        {/* Cuadrícula de marcas con insignia */}
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filteredBrands.map((brand) => (
             <article
@@ -111,10 +113,10 @@ export function BrandsSection() {
                   {brand.name}
                 </h3>
                 <p className="mt-0.5 text-xs font-medium text-primary">
-                  {brand.category}
+                  {t.categories[brand.category] ?? brand.category}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-foreground/70">
-                  {brand.subtitle}
+                  {t.subtitles[brand.id] ?? brand.subtitle}
                 </p>
               </div>
             </article>
@@ -123,19 +125,16 @@ export function BrandsSection() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-6 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="font-bold text-foreground">
-              ¿Buscas una marca o referencia concreta?
-            </p>
+            <p className="font-bold text-foreground">{t.ctaTitle}</p>
             <p className="mt-0.5 text-sm text-foreground/75">
-              Consúltanos y te confirmamos disponibilidad o te la encargamos
-              para recoger en farmacia.
+              {t.ctaSubtitle}
             </p>
           </div>
           <Link
             href="/contacto"
             className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
           >
-            Consultar producto
+            {t.ctaButton}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

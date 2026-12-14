@@ -1,11 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { NAV_LINKS, PHARMACY_INFO } from "@/data/pharmacy";
+import { CONTACT_TEXT, FOOTER_TEXT, NAV_LABELS } from "@/data/translations";
+import { useLanguage } from "@/context/LanguageContext";
 import { Logo } from "@/components/Logo";
 import { InstagramButton } from "@/components/InstagramButton";
 
 export function Footer() {
   const year = 2026;
+  const { lang } = useLanguage();
+  const ft = FOOTER_TEXT[lang];
+  const nav = NAV_LABELS[lang];
+  const ct = CONTACT_TEXT[lang];
 
   return (
     <footer className="border-t border-border bg-surface text-foreground">
@@ -14,7 +22,7 @@ export function Footer() {
           <div className="space-y-4">
             <Logo />
             <p className="text-sm leading-relaxed text-foreground/75">
-              {PHARMACY_INFO.description}
+              {ft.description}
             </p>
             <InstagramButton
               label={PHARMACY_INFO.instagramHandle}
@@ -24,7 +32,7 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground/70">
-              Secciones
+              {ft.sectionsHeading}
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               {NAV_LINKS.map((link) => (
@@ -33,7 +41,7 @@ export function Footer() {
                     href={link.href}
                     className="text-foreground/80 transition-colors hover:text-primary"
                   >
-                    {link.label}
+                    {nav[link.href] ?? link.label}
                   </Link>
                 </li>
               ))}
@@ -42,10 +50,10 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground/70">
-              Horario
+              {ft.hoursHeading}
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-foreground/80">
-              {PHARMACY_INFO.schedule.map((item) => (
+              {ct.schedule.map((item) => (
                 <li key={item.days} className="flex items-start gap-2">
                   <Clock
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary"
@@ -62,7 +70,7 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground/70">
-              Contacto
+              {ft.contactHeading}
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm text-foreground/80">
               <li className="flex items-start gap-2">
@@ -99,18 +107,18 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-foreground/65 sm:flex-row sm:items-center">
           <p>
-            © {year} {PHARMACY_INFO.name} ({PHARMACY_INFO.city}). Web
-            informativa sin venta online.
+            © {year} {PHARMACY_INFO.name} ({PHARMACY_INFO.city}).{" "}
+            {ft.copyrightSuffix}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/aviso-legal" className="hover:text-primary">
-              Aviso legal
+              {ft.legalNotice}
             </Link>
             <Link href="/politica-privacidad" className="hover:text-primary">
-              Política de privacidad
+              {ft.privacy}
             </Link>
             <Link href="/politica-cookies" className="hover:text-primary">
-              Política de cookies
+              {ft.cookies}
             </Link>
           </div>
         </div>
