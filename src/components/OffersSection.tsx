@@ -91,7 +91,7 @@ export function OffersSection() {
                   <span>{offer.validUntil}</span>
                 </div>
                 <Link
-                  href="/#contacto"
+                  href="/contacto"
                   className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-dark"
                 >
                   Consultar o reservar

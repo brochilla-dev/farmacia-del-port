@@ -68,13 +68,13 @@ export const PHARMACY_INFO = {
 };
 
 export const NAV_LINKS = [
-  { label: "Inicio", href: "/#inicio" },
-  { label: "Ofertas", href: "/#ofertas" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Nuestro espacio", href: "/#espacio" },
-  { label: "Sobre nosotros", href: "/#nosotros" },
-  { label: "Marcas", href: "/#marcas" },
-  { label: "Contacto", href: "/#contacto" },
+  { label: "Inicio", href: "/" },
+  { label: "Ofertas", href: "/ofertas" },
+  { label: "Servicios", href: "/servicios" },
+  { label: "Nuestro espacio", href: "/espacio" },
+  { label: "Sobre nosotros", href: "/nosotros" },
+  { label: "Marcas", href: "/marcas" },
+  { label: "Contacto", href: "/contacto" },
 ];
 
 export const OFFERS: OfferItem[] = [

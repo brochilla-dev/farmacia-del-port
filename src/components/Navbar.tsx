@@ -2,18 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { NAV_LINKS, PHARMACY_INFO } from "@/data/pharmacy";
 import { Logo } from "@/components/Logo";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link
-          href="/#inicio"
+          href="/"
           aria-label={PHARMACY_INFO.name}
           className="transition-opacity hover:opacity-90"
         >
@@ -24,15 +26,23 @@ export function Navbar() {
           aria-label="Navegación principal"
           className="hidden items-center gap-6 lg:flex"
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-sm font-medium transition-colors ${
+                  isActive
+                    ? "font-semibold text-primary"
+                    : "text-foreground/80 hover:text-primary"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -44,7 +54,7 @@ export function Navbar() {
             Llamar
           </a>
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
           >
             Consúltanos
@@ -65,16 +75,24 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-border bg-white px-4 py-4 lg:hidden">
           <nav aria-label="Navegación móvil" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground/85 hover:bg-surface hover:text-primary"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-base font-medium ${
+                    isActive
+                      ? "bg-surface font-semibold text-primary"
+                      : "text-foreground/85 hover:bg-surface hover:text-primary"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <a
@@ -85,7 +103,7 @@ export function Navbar() {
               {PHARMACY_INFO.phone}
             </a>
             <Link
-              href="/#contacto"
+              href="/contacto"
               onClick={() => setMobileOpen(false)}
               className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white"
             >
