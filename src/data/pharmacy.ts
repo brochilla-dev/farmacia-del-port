@@ -39,7 +39,14 @@ export interface SpacePhoto {
 export interface BrandItem {
   id: string;
   name: string;
-  category: string;
+  category:
+    | "Dermocosmética"
+    | "Solares y Natural"
+    | "Infantil"
+    | "Dental y Bienestar";
+  subtitle: string;
+  monogram: string;
+  accentColor: string;
 }
 
 export const PHARMACY_INFO = {
@@ -270,12 +277,143 @@ export const SPACE_GALLERY: SpacePhoto[] = [
 ];
 
 export const BRANDS: BrandItem[] = [
-  { id: "skinceuticals", name: "SkinCeuticals", category: "Alta dermocosmética" },
-  { id: "isdin", name: "ISDIN", category: "Fotoprotección y piel" },
-  { id: "cantabria", name: "Cantabria Labs / Heliocare", category: "Dermatología y solar" },
-  { id: "laroche", name: "La Roche-Posay", category: "Dermocosmética" },
-  { id: "avene", name: "Eau Thermale Avène", category: "Pieles sensibles" },
-  { id: "caudalie", name: "Caudalie", category: "Cosmética natural" },
-  { id: "pranarom", name: "Pranarôm", category: "Aromaterapia y fitoterapia" },
-  { id: "suavinex", name: "Suavinex", category: "Cuidado infantil" },
+  {
+    id: "skinceuticals",
+    name: "SkinCeuticals",
+    category: "Dermocosmética",
+    subtitle: "Alta cosmética médico-estética y antioxidantes",
+    monogram: "SC",
+    accentColor: "#111817",
+  },
+  {
+    id: "isdin",
+    name: "ISDIN / ISDINCEUTICS",
+    category: "Dermocosmética",
+    subtitle: "Fotoprotección, cuidado facial y corporal",
+    monogram: "IS",
+    accentColor: "#0d8a72",
+  },
+  {
+    id: "cantabria",
+    name: "Cantabria Labs · Heliocare",
+    category: "Solares y Natural",
+    subtitle: "Fotoprotección oral y tópica, Endocare",
+    monogram: "CL",
+    accentColor: "#d97706",
+  },
+  {
+    id: "avene",
+    name: "Eau Thermale Avène",
+    category: "Dermocosmética",
+    subtitle: "Cuidado dermatológico para pieles sensibles",
+    monogram: "AV",
+    accentColor: "#e11d48",
+  },
+  {
+    id: "caudalie",
+    name: "Caudalie",
+    category: "Solares y Natural",
+    subtitle: "Cosmética natural y tratamientos faciales",
+    monogram: "CA",
+    accentColor: "#7c3aed",
+  },
+  {
+    id: "pranarom",
+    name: "Pranarôm",
+    category: "Solares y Natural",
+    subtitle: "Aromaterapia científica y aceites esenciales",
+    monogram: "PR",
+    accentColor: "#059669",
+  },
+  {
+    id: "suavinex",
+    name: "Suavinex",
+    category: "Infantil",
+    subtitle: "Puericultura, biberones, chupetes y cosmética bebé",
+    monogram: "SX",
+    accentColor: "#0284c7",
+  },
+  {
+    id: "mushie",
+    name: "Mushie",
+    category: "Infantil",
+    subtitle: "Menaje y accesorios de diseño para bebés",
+    monogram: "MU",
+    accentColor: "#b45309",
+  },
+  {
+    id: "vitis",
+    name: "Vitis · Perio-Aid",
+    category: "Dental y Bienestar",
+    subtitle: "Higiene bucodental diaria y encías",
+    monogram: "VT",
+    accentColor: "#0f766e",
+  },
+  {
+    id: "oralb",
+    name: "Oral-B",
+    category: "Dental y Bienestar",
+    subtitle: "Cepillos eléctricos y cuidado dental avanzado",
+    monogram: "OB",
+    accentColor: "#2563eb",
+  },
+  {
+    id: "epaplus",
+    name: "Epaplus",
+    category: "Dental y Bienestar",
+    subtitle: "Colágeno, articulaciones y nutrición deportiva",
+    monogram: "EP",
+    accentColor: "#16a34a",
+  },
+  {
+    id: "vitry",
+    name: "Vitry",
+    category: "Dermocosmética",
+    subtitle: "Manicura, pedicura y accesorios de belleza",
+    monogram: "VY",
+    accentColor: "#334155",
+  },
+  {
+    id: "zarbees",
+    name: "Zarbee's",
+    category: "Solares y Natural",
+    subtitle: "Jarabes y bienestar natural para garganta e inmunidad",
+    monogram: "ZB",
+    accentColor: "#ca8a04",
+  },
+  {
+    id: "bion3",
+    name: "Bion3 · Lactoflora",
+    category: "Dental y Bienestar",
+    subtitle: "Probióticos, vitaminas y defensas diarias",
+    monogram: "B3",
+    accentColor: "#dc2626",
+  },
+];
+
+export const BRAND_CORNERS = [
+  {
+    id: "corner-dermo",
+    title: "Dermocosmética · SkinCeuticals & ISDIN",
+    brands: "SkinCeuticals, ISDINCEUTICS, Avène",
+    image: "/images/espacio/dermocosmetica-skinceuticals.jpeg",
+  },
+  {
+    id: "corner-solares",
+    title: "Solares & Natural · Heliocare, Caudalie & Pranarôm",
+    brands: "Heliocare, Caudalie, Pranarôm, Zarbee's",
+    image: "/images/espacio/solares-fitoterapia.jpeg",
+  },
+  {
+    id: "corner-infantil",
+    title: "Infantil & Puericultura · Suavinex & Mushie",
+    brands: "Suavinex, Mushie, NAN, Dodot",
+    image: "/images/espacio/ortopedia-infantil.jpeg",
+  },
+  {
+    id: "corner-dental",
+    title: "Salud Bucodental · Vitis, Perio-Aid & Oral-B",
+    brands: "Vitis, Perio-Aid, Bexident, Oral-B",
+    image: "/images/espacio/salud-bucodental.jpeg",
+  },
 ];
