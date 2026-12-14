@@ -196,8 +196,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/images/equipo/equipo-manu.jpg",
   },
   {
-    id: "carolina-durva",
-    name: "Carolina Durvá",
+    id: "carolina-durba",
+    name: "Carolina Durbá",
     role: "Técnico en Farmacia",
     bio: "Dispensación, consejo farmacéutico cercano y atención diaria en mostrador.",
     initials: "CD",
