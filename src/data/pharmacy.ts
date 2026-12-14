@@ -173,7 +173,7 @@ export const SERVICES: ServiceItem[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "titular",
-    name: "Don Ignacio",
+    name: "Don Ignacio Catalá Marrades",
     role: "Farmacéutico Titular",
     bio: "Al frente de Farmacia Del Port, comprometido con ofrecer un consejo sanitario cercano y de confianza en Dénia.",
     initials: "DI",
