@@ -237,15 +237,9 @@ export const SPACE_GALLERY: SpacePhoto[] = [
   },
   {
     id: "segunda-entrada",
-    title: "Segunda entrada · Acceso rápido",
+    title: "Segunda entrada · Acceso para clientes",
     caption:
-      "Segunda puerta con zona reservada para usuarios de la farmacia (máx. 15 min).",
-    image: "/images/espacio/segunda-entrada-calle.jpeg",
-  },
-  {
-    id: "segunda-entrada-cruz",
-    title: "Puerta trasera y cruz luminosa",
-    caption: "Acceso cómodo desde la calle paralela para recogida rápida.",
+      "Nuestra segunda puerta en la calle paralela, con cruz luminosa y zona reservada para clientes (máx. 15 min).",
     image: "/images/espacio/segunda-entrada-cruz.jpeg",
   },
   {
