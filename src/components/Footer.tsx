@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { NAV_LINKS, PHARMACY_INFO } from "@/data/pharmacy";
 import { Logo } from "@/components/Logo";
+import { InstagramButton } from "@/components/InstagramButton";
 
 export function Footer() {
   const year = 2026;
@@ -10,11 +11,15 @@ export function Footer() {
     <footer className="border-t border-border bg-surface text-foreground">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Logo />
             <p className="text-sm leading-relaxed text-foreground/75">
               {PHARMACY_INFO.description}
             </p>
+            <InstagramButton
+              label={PHARMACY_INFO.instagramHandle}
+              className="px-4 py-2 text-xs"
+            />
           </div>
 
           <div>

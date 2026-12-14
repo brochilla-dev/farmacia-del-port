@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { MapPin, Clock, ArrowRight, ShieldCheck, HeartHandshake } from "lucide-react";
+import {
+  MapPin,
+  Clock,
+  ArrowRight,
+  ShieldCheck,
+  HeartHandshake,
+} from "lucide-react";
 import { PHARMACY_INFO } from "@/data/pharmacy";
+import { InstagramButton } from "@/components/InstagramButton";
 
 export function HeroSection() {
   return (
@@ -40,14 +47,15 @@ export function HeroSection() {
             >
               Ver ofertas y rebajas
             </Link>
+            <InstagramButton className="px-5 py-3.5 text-sm" />
           </div>
 
           <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3">
             <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white/80 p-3 text-xs">
               <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <p className="font-semibold">L–D 09:00–22:00</p>
-                <p className="text-foreground/65">Horario amplio</p>
+                <p className="font-semibold">L–S 09:00–21:00</p>
+                <p className="text-foreground/65">Dom 10:00–14:30</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white/80 p-3 text-xs">

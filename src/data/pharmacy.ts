@@ -46,23 +46,24 @@ export const PHARMACY_INFO = {
   name: "Farmacia Del Port",
   city: "Dénia",
   province: "Alicante",
-  tagline: "Tu farmacia de confianza en Marqués de Campo, Dénia",
+  tagline: "Porque tu salud nos importa",
   description:
-    "Atención farmacéutica cercana y personalizada en Dénia. Descubre nuestras ofertas, servicios de salud, dermocosmética y marcas de confianza.",
+    "Porque tu salud nos importa. Atención farmacéutica cercana y personalizada en Dénia: ofertas, servicios de salud, dermocosmética y marcas de confianza.",
   address: "C/ del Marqués de Campo, 66, C, 03700 Dénia, Alicante",
   phone: "+34 966 022 036",
   phoneHref: "tel:+34966022036",
   whatsapp: "34601606157",
   email: "farmaciadelportdenia@gmail.com",
   schedule: [
-    { days: "Lunes a Domingo", hours: "09:00 – 22:00" },
-    { days: "Festivos", hours: "Según calendario de guardias" },
+    { days: "Lunes a Sábado", hours: "09:00 – 21:00" },
+    { days: "Domingos", hours: "10:00 – 14:30 (hasta enero)" },
   ],
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=C%2F+del+Marqu%C3%A9s+de+Campo%2C+66%2C+C%2C+03700+D%C3%A9nia%2C+Alicante",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=C%2F+del+Marqu%C3%A9s+de+Campo%2C+66%2C+03700+D%C3%A9nia%2C+Alicante&t=&z=17&ie=UTF8&iwloc=&output=embed",
-  instagramUrl: "https://instagram.com",
+  instagramUrl: "https://www.instagram.com/farmaciaelportdenia_/",
+  instagramHandle: "@farmaciaelportdenia_",
   legalHolder: "Titular de Farmacia Del Port (Pendiente de completar)",
   nif: "00000000X (Pendiente)",
 };

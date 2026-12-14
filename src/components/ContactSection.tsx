@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { PHARMACY_INFO } from "@/data/pharmacy";
+import { InstagramButton } from "@/components/InstagramButton";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -173,6 +174,13 @@ export function ContactSection() {
                     ))}
                   </ul>
                 </div>
+              </div>
+
+              <div className="border-t border-border pt-4">
+                <InstagramButton
+                  label={`Síguenos en Instagram (${PHARMACY_INFO.instagramHandle})`}
+                  className="w-full px-4 py-2.5 text-sm"
+                />
               </div>
             </div>
 
