@@ -192,68 +192,80 @@ export const SPACE_GALLERY: SpacePhoto[] = [
     title: "Entrada principal · C/ del Marqués de Campo",
     caption:
       "Nuestra fachada principal en pleno centro de Dénia, amplia y luminosa.",
-    image: "/WhatsApp Image 2026-12-14 at 13.30.16.jpeg",
+    image: "/images/espacio/fachada-marques-de-campo.jpeg",
   },
   {
-    id: "fachada-cruz",
+    id: "entrada-directa",
     title: "Acceso directo desde Marqués de Campo",
-    caption: "Puerta automática accesible y escaparate de temporada.",
-    image: "/WhatsApp Image 2026-12-14 at 13.29.24.jpeg",
+    caption: "Puerta automática accesible con el logotipo del port · farmàcia.",
+    image: "/images/espacio/entrada-principal.jpeg",
   },
   {
     id: "segunda-entrada",
     title: "Segunda entrada · Acceso rápido",
     caption:
       "Segunda puerta con zona reservada para usuarios de la farmacia (máx. 15 min).",
-    image: "/WhatsApp Image 2026-12-14 at 13.37.16.jpeg",
+    image: "/images/espacio/segunda-entrada-calle.jpeg",
+  },
+  {
+    id: "segunda-entrada-cruz",
+    title: "Puerta trasera y cruz luminosa",
+    caption: "Acceso cómodo desde la calle paralela para recogida rápida.",
+    image: "/images/espacio/segunda-entrada-cruz.jpeg",
+  },
+  {
+    id: "neon-muro",
+    title: "Rincón Farmacia Del Port",
+    caption: "Nuestro icónico muro vegetal con el rótulo luminoso de la farmacia.",
+    image: "/images/espacio/neon-farmacia-del-port.jpeg",
   },
   {
     id: "escaparate",
-    title: "Escaparate y atención personalizada",
-    caption: "Escaparate cuidado con selección de dermocosmética y regalos.",
-    image: "/WhatsApp Image 2026-12-14 at 13.30.31.jpeg",
+    title: "Escaparate y placa de titularidad",
+    caption: "Escaparate de temporada junto a la placa oficial de la farmacia.",
+    image: "/images/espacio/escaparate-placa-titular.jpeg",
   },
   {
     id: "dermocosmetica",
     title: "Zona de Dermocosmética",
     caption:
-      "Amplia selección de tratamientos faciales con marcas líderes como SkinCeuticals e ISDIN.",
-    image: "/WhatsApp Image 2026-12-14 at 13.31.38.jpeg",
+      "Tratamientos faciales y corporales con firmas líderes como SkinCeuticals e ISDIN.",
+    image: "/images/espacio/dermocosmetica-skinceuticals.jpeg",
   },
   {
     id: "ortopedia-infantil",
     title: "Ortopedia e Infantil",
     caption:
       "Todo para el cuidado del bebé, alimentación infantil, puericultura y ortopedia.",
-    image: "/WhatsApp Image 2026-12-14 at 13.31.25.jpeg",
+    image: "/images/espacio/ortopedia-infantil.jpeg",
   },
   {
     id: "solares",
     title: "Solares y Fitoterapia",
     caption:
       "Fotoprotección para todo el año y aceites esenciales / fitoterapia natural.",
-    image: "/WhatsApp Image 2026-12-14 at 13.36.28.jpeg",
+    image: "/images/espacio/solares-fitoterapia.jpeg",
   },
   {
     id: "dental",
     title: "Salud Bucodental",
     caption:
       "Higiene oral especializada para adultos y niños con asesoramiento farmacéutico.",
-    image: "/WhatsApp Image 2026-12-14 at 13.35.33.jpeg",
+    image: "/images/espacio/salud-bucodental.jpeg",
   },
   {
     id: "nutricion-bienestar",
     title: "Nutrición, Deporte y Bienestar",
     caption:
       "Complementos nutricionales, vitaminas, cuidado capilar y punto de consulta.",
-    image: "/WhatsApp Image 2026-12-14 at 13.35.07.jpeg",
+    image: "/images/espacio/nutricion-deporte-bienestar.jpeg",
   },
   {
     id: "interior-pilar",
     title: "Nuestro interior",
     caption:
       "Espacio moderno y acogedor pensado para que tu visita sea cómoda.",
-    image: "/WhatsApp Image 2026-12-14 at 13.31.01.jpeg",
+    image: "/images/espacio/interior-pilar-peluches.jpeg",
   },
 ];
 

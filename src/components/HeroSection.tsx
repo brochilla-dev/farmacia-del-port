@@ -86,7 +86,7 @@ export function HeroSection() {
           <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-warm p-4 shadow-sm sm:p-5">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white">
               <Image
-                src="/WhatsApp Image 2026-12-14 at 13.30.16.jpeg"
+                src="/images/espacio/fachada-marques-de-campo.jpeg"
                 alt="Fachada de Farmacia Del Port en C/ del Marqués de Campo, 66, Dénia"
                 fill
                 priority

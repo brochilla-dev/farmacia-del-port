@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Users } from "lucide-react";
 import { PHARMACY_INFO, TEAM_MEMBERS } from "@/data/pharmacy";
 
@@ -7,6 +8,15 @@ export function AboutAndTeamSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-5">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border shadow-xs">
+              <Image
+                src="/images/espacio/neon-farmacia-del-port.jpeg"
+                alt="Rótulo luminoso de Farmacia Del Port sobre muro vegetal"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               Sobre nosotros y equipo
