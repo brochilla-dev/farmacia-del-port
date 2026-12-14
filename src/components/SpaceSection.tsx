@@ -20,23 +20,24 @@ export function SpaceSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
           {SPACE_GALLERY.map((photo) => (
             <figure
               key={photo.id}
-              className="group overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-xs transition-shadow hover:shadow-md"
+              className="group break-inside-avoid overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-xs transition-shadow hover:shadow-md"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-warm">
+              <div className="overflow-hidden border-b border-border bg-surface-warm">
                 {photo.image ? (
                   <Image
                     src={photo.image}
                     alt={photo.title}
-                    fill
+                    width={1200}
+                    height={900}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                  <div className="flex aspect-[4/3] flex-col items-center justify-center p-6 text-center">
                     <Camera
                       className="h-8 w-8 text-primary/60"
                       aria-hidden="true"
