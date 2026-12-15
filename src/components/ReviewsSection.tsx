@@ -1,30 +1,68 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Star, ExternalLink } from "lucide-react";
 import { PHARMACY_INFO } from "@/data/pharmacy";
-import { REVIEWS_TEXT } from "@/data/translations";
+import { REVIEWS_TEXT, type ReviewItem } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
 
-// Estadística real de Google Maps (20 reseñas · 3,8 de media)
-const GOOGLE_COUNTS: Record<number, number> = {
-  5: 14,
+// Estadística base de Google Maps (21 reseñas · 3,9 de media)
+const BASE_COUNTS: Record<number, number> = {
+  5: 15,
   4: 0,
   3: 0,
   2: 0,
   1: 6,
 };
 
+interface LiveReviewsPayload {
+  live?: boolean;
+  rating?: number;
+  totalReviews?: number;
+  reviews?: ReviewItem[];
+}
+
 export function ReviewsSection() {
   const { lang } = useLanguage();
   const t = REVIEWS_TEXT[lang];
 
-  const totalReviews =
-    GOOGLE_COUNTS[5] +
-    GOOGLE_COUNTS[4] +
-    GOOGLE_COUNTS[3] +
-    GOOGLE_COUNTS[2] +
-    GOOGLE_COUNTS[1];
-  const average = "3.8";
+  const [rating, setRating] = useState(3.9);
+  const [totalReviews, setTotalReviews] = useState(21);
+  const [liveReviews, setLiveReviews] = useState<ReviewItem[] | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/reviews")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: LiveReviewsPayload | null) => {
+        if (!active || !data || !data.live) return;
+        if (typeof data.rating === "number") setRating(data.rating);
+        if (typeof data.totalReviews === "number") {
+          setTotalReviews(data.totalReviews);
+        }
+        if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+          setLiveReviews(data.reviews);
+        }
+      })
+      .catch(() => {
+        // Fallback silencioso a las reseñas estáticas
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const averageStr = rating.toFixed(1).replace(".", lang === "es" ? "," : ".");
+  const filledStars = Math.round(rating);
+  const displayedReviews = liveReviews ?? t.initialReviews;
+
+  // Estimación visual de barras acorde con la media actual
+  const baseTotal =
+    BASE_COUNTS[5] +
+    BASE_COUNTS[4] +
+    BASE_COUNTS[3] +
+    BASE_COUNTS[2] +
+    BASE_COUNTS[1];
 
   return (
     <section
@@ -62,23 +100,26 @@ export function ReviewsSection() {
         <div className="mt-10 grid gap-6 rounded-2xl border border-border bg-white p-6 shadow-xs sm:grid-cols-12 sm:items-center">
           <div className="text-center sm:col-span-4 sm:border-r sm:border-border sm:pr-6">
             <div className="font-serif text-5xl font-bold text-foreground">
-              {average.replace(".", lang === "es" ? "," : ".")}
+              {averageStr}
             </div>
             <p className="mt-1 text-xs font-medium text-foreground/60">
               {t.outOf} · Google Maps
             </p>
             <div
               className="mt-2 flex items-center justify-center gap-1"
-              aria-label={`${average} / 5`}
+              aria-label={`${rating.toFixed(1)} / 5`}
             >
-              {[1, 2, 3, 4].map((star) => (
+              {[1, 2, 3, 4, 5].map((star) => (
                 <Star
                   key={star}
-                  className="h-4 w-4 fill-amber-400 text-amber-400"
+                  className={`h-4 w-4 ${
+                    star <= filledStars
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-border"
+                  }`}
                   aria-hidden="true"
                 />
               ))}
-              <Star className="h-4 w-4 text-border" aria-hidden="true" />
             </div>
             <p className="mt-2 text-xs text-foreground/70">
               {t.basedOn} <strong>{totalReviews}</strong> {t.reviewsWord}
@@ -87,8 +128,8 @@ export function ReviewsSection() {
 
           <div className="space-y-2 sm:col-span-8">
             {[5, 4, 3, 2, 1].map((stars) => {
-              const count = GOOGLE_COUNTS[stars] ?? 0;
-              const pct = Math.round((count / totalReviews) * 100);
+              const count = BASE_COUNTS[stars] ?? 0;
+              const pct = Math.round((count / baseTotal) * 100);
               return (
                 <div key={stars} className="flex items-center gap-3 text-xs">
                   <span className="w-8 shrink-0 font-semibold text-foreground/80">
@@ -111,7 +152,7 @@ export function ReviewsSection() {
 
         {/* Reseñas destacadas de Google Maps */}
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
-          {t.initialReviews.map((rev) => (
+          {displayedReviews.map((rev) => (
             <article
               key={rev.id}
               className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs"

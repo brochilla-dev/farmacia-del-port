@@ -67,7 +67,7 @@ export const PHARMACY_INFO = {
     { days: "Domingos", hours: "10:00 – 14:30 (hasta enero)" },
   ],
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=C%2F+del+Marqu%C3%A9s+de+Campo%2C+66%2C+C%2C+03700+D%C3%A9nia%2C+Alicante",
+    "https://www.google.com/maps/place/Farmacia+del+port/@38.8412842,0.1120331,17z/data=!3m1!4b1!4m6!3m5!1s0x129e1b0043a1dca3:0x200fa886a9be3b1a!8m2!3d38.8412842!4d0.1120331!16s%2Fg%2F11yt0k3hym",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=C%2F+del+Marqu%C3%A9s+de+Campo%2C+66%2C+03700+D%C3%A9nia%2C+Alicante&t=&z=17&ie=UTF8&iwloc=&output=embed",
   instagramUrl: "https://www.instagram.com/farmaciaelportdenia_/",
