@@ -419,9 +419,8 @@ export const SPACE_TEXT: Record<
           "Nuestro icónico muro vegetal con el rótulo luminoso de la farmacia.",
       },
       escaparate: {
-        title: "Escaparate y placa de titularidad",
-        caption:
-          "Escaparate de temporada junto a la placa oficial de la farmacia.",
+        title: "Nuestro escaparate",
+        caption: "Escaparate de temporada en C/ del Marqués de Campo.",
       },
       dermocosmetica: {
         title: "Zona de Dermocosmética",
@@ -490,8 +489,8 @@ export const SPACE_TEXT: Record<
         caption: "Our signature botanical green wall with illuminated neon sign.",
       },
       escaparate: {
-        title: "Window display & official plaque",
-        caption: "Seasonal window display alongside the official pharmacy plaque.",
+        title: "Our window display",
+        caption: "Seasonal window display on C/ del Marqués de Campo.",
       },
       dermocosmetica: {
         title: "Dermocosmetics Area",

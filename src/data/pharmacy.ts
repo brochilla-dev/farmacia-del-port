@@ -250,8 +250,8 @@ export const SPACE_GALLERY: SpacePhoto[] = [
   },
   {
     id: "escaparate",
-    title: "Escaparate y placa de titularidad",
-    caption: "Escaparate de temporada junto a la placa oficial de la farmacia.",
+    title: "Nuestro escaparate",
+    caption: "Escaparate de temporada en C/ del Marqués de Campo.",
     image: "/images/espacio/escaparate-placa-titular.jpeg",
   },
   {
