@@ -90,9 +90,9 @@ export function ContactSection() {
           <p className="mt-2 text-base text-foreground/75">{t.subtitle}</p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
-            <div className="space-y-5 rounded-2xl border border-border bg-white p-6 shadow-xs">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          <div className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between space-y-5 rounded-2xl border border-border bg-white p-6 shadow-xs">
               <div className="flex items-start gap-3">
                 <MapPin
                   className="mt-0.5 h-5 w-5 shrink-0 text-primary"
@@ -180,23 +180,12 @@ export function ContactSection() {
                 />
               </div>
             </div>
-
-            <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-xs">
-              <iframe
-                title="Ubicación de Farmacia Del Port en Dénia"
-                src={PHARMACY_INFO.mapsEmbedUrl}
-                className="h-64 w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
           </div>
 
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
+              className="flex h-full flex-col justify-between space-y-5 rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
             >
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website">Sitio web</label>
@@ -340,13 +329,24 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:self-start"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {status === "submitting" ? t.submitLoading : t.submitIdle}
               </button>
             </form>
           </div>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-white shadow-xs">
+          <iframe
+            title="Ubicación de Farmacia Del Port en Dénia"
+            src={PHARMACY_INFO.mapsEmbedUrl}
+            className="h-80 w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>
