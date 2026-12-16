@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { HeroSection } from "@/components/HeroSection";
+import { GuardiasSection } from "@/components/GuardiasSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { HOME_TEXT } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
@@ -32,6 +33,7 @@ export default function HomePage() {
   return (
     <PageShell>
       <HeroSection />
+      <GuardiasSection />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
