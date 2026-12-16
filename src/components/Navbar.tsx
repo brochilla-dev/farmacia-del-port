@@ -90,12 +90,14 @@ export function Navbar() {
             <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
             {t.call}
           </a>
-          <Link
-            href="/contacto"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
-          >
-            {t.cta}
-          </Link>
+          {pathname !== "/contacto" && (
+            <Link
+              href="/contacto"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
+            >
+              {t.cta}
+            </Link>
+          )}
         </div>
 
         <button
@@ -171,13 +173,15 @@ export function Navbar() {
               <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
               {PHARMACY_INFO.phone}
             </a>
-            <Link
-              href="/contacto"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              {t.ctaMobile}
-            </Link>
+            {pathname !== "/contacto" && (
+              <Link
+                href="/contacto"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                {t.ctaMobile}
+              </Link>
+            )}
           </div>
         </div>
       )}
