@@ -13,7 +13,7 @@ export function AboutAndTeamSection() {
   const t = ABOUT_TEXT[lang];
 
   return (
-    <section id="nosotros" className="bg-surface py-16 sm:py-20">
+    <section id="nosotros" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-6">
@@ -36,7 +36,7 @@ export function AboutAndTeamSection() {
               return (
                 <div
                   key={item.title}
-                  className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 shadow-xs"
+                  className="flex items-start gap-4 rounded-2xl border border-border bg-surface/50 p-5 shadow-xs"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function AboutAndTeamSection() {
               return (
                 <article
                   key={member.id}
-                  className="overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-shadow hover:shadow-md"
+                  className="overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-xs transition-shadow hover:shadow-md"
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-border bg-surface-warm">
                     {member.image ? (

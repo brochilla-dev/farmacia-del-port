@@ -78,7 +78,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="bg-surface py-16 sm:py-20">
+    <section id="contacto" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
