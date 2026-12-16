@@ -11,28 +11,22 @@ import { Logo } from "@/components/Logo";
 
 const QUICK_STRIP = {
   es: [
-    { label: "PROMOCIONES", href: "/ofertas" },
+    { label: "PROMOS", href: "/ofertas" },
     { label: "SERVICIOS", href: "/servicios" },
-    { label: "ESPACIO", href: "/espacio" },
-    { label: "EQUIPO", href: "/nosotros" },
-    { label: "MARCAS", href: "/marcas" },
     { label: "GUARDIAS", href: "/#guardias" },
     { label: "CONTACTO", href: "/contacto" },
   ],
   en: [
     { label: "PROMOS", href: "/ofertas" },
     { label: "SERVICES", href: "/servicios" },
-    { label: "OUR SPACE", href: "/espacio" },
-    { label: "TEAM", href: "/nosotros" },
-    { label: "BRANDS", href: "/marcas" },
     { label: "ON-CALL", href: "/#guardias" },
     { label: "CONTACT", href: "/contacto" },
   ],
 };
 
 const BANNER_TEXT = {
-  es: "PROMOCIONES Y ASESORAMIENTO PERSONALIZADO EN DÉNIA · RECOGIDA EN FARMACIA",
-  en: "SEASONAL PROMOTIONS & PERSONALISED ADVICE IN DÉNIA · IN-STORE COLLECTION",
+  es: "PROMOCIONES EN DÉNIA · RECOGIDA EN FARMACIA",
+  en: "PROMOS IN DÉNIA · COLLECT IN-STORE",
 };
 
 export function Navbar() {
@@ -159,7 +153,7 @@ export function Navbar() {
         aria-label="Accesos rápidos"
         className="border-b border-border bg-white lg:hidden"
       >
-        <div className="flex items-center justify-start gap-5 overflow-x-auto px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap no-scrollbar">
+        <div className="flex items-center justify-center gap-6 px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em]">
           {quickLinks.map((item) => {
             const isActive = pathname === item.href;
             return (
