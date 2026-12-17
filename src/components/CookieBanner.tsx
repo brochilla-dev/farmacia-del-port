@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Cookie } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Cookie, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const STORAGE_KEY = "fdp-cookie-consent";
@@ -31,14 +32,18 @@ function getServerSnapshot(): string | null {
 
 export function CookieBanner() {
   const { lang } = useLanguage();
+  const pathname = usePathname();
   const consent = useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot
   );
 
-  // Ocultar durante SSR o si el usuario ya eligió
-  if (consent !== null) {
+  const [thirdPartyEnabled, setThirdPartyEnabled] = useState(true);
+  const [mustAcceptWarning, setMustAcceptWarning] = useState(false);
+
+  // Ocultar durante SSR, si ya aceptó, o si está leyendo la Política de Cookies
+  if (consent !== null || pathname === "/politica-cookies") {
     return null;
   }
 
@@ -54,61 +59,163 @@ export function CookieBanner() {
   const copy =
     lang === "en"
       ? {
-          title: "Cookies notice",
-          text: "We use strictly necessary cookies for the website to work (such as remembering your language) and third-party cookies for the Google map on the Contact page.",
-          policy: "Cookie policy",
-          necessary: "Only necessary",
-          acceptAll: "Accept all",
+          title: "Cookie settings",
+          intro:
+            "Before browsing Farmacia Del Port, please configure and accept your cookie preferences.",
+          necessaryTitle: "Necessary / Technical cookies",
+          necessaryDesc:
+            "Required for the website to work properly (e.g. remembering your language).",
+          alwaysOn: "Always active",
+          thirdPartyTitle: "Third-party cookies (Google Maps)",
+          thirdPartyDesc:
+            "Used by the interactive Google map on the Contact page.",
+          warning:
+            "Please accept or save your cookie preferences first to continue browsing.",
+          policy: "Read Cookie Policy",
+          saveBtn: "Save preferences",
+          acceptAllBtn: "Accept all",
         }
       : {
-          title: "Uso de cookies",
-          text: "Utilizamos cookies técnicas necesarias para que la web funcione (como recordar tu idioma) y cookies de terceros asociadas al mapa de Google en Contacto.",
-          policy: "Política de cookies",
-          necessary: "Solo necesarias",
-          acceptAll: "Aceptar todas",
+          title: "Configuración de cookies",
+          intro:
+            "Antes de navegar por Farmacia Del Port, por favor configura y acepta tus preferencias de cookies.",
+          necessaryTitle: "Cookies técnicas / necesarias",
+          necessaryDesc:
+            "Imprescindibles para que la web funcione correctamente (por ejemplo, recordar tu idioma).",
+          alwaysOn: "Siempre activas",
+          thirdPartyTitle: "Cookies de terceros (Google Maps)",
+          thirdPartyDesc:
+            "Utilizadas por el mapa interactivo de Google en la pestaña de Contacto.",
+          warning:
+            "Debes aceptar o guardar primero tus preferencias de cookies para continuar navegando.",
+          policy: "Leer Política de cookies",
+          saveBtn: "Guardar preferencias",
+          acceptAllBtn: "Aceptar todas",
         };
 
   return (
-    <aside
-      aria-label={copy.title}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white/95 p-4 shadow-lg backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md sm:rounded-2xl sm:border"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookie-modal-title"
+      onClick={() => setMustAcceptWarning(true)}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
     >
-      <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Cookie className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <div className="space-y-3">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg rounded-3xl border border-border bg-white p-6 shadow-2xl sm:p-7"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Cookie className="h-5 w-5" aria-hidden="true" />
+          </span>
           <div>
-            <p className="text-sm font-bold text-foreground">{copy.title}</p>
-            <p className="mt-1 text-xs leading-relaxed text-foreground/75">
-              {copy.text}{" "}
-              <Link
-                href="/politica-cookies"
-                className="font-semibold text-primary underline"
-              >
-                {copy.policy}
-              </Link>
-              .
+            <h2
+              id="cookie-modal-title"
+              className="font-serif text-xl font-bold text-foreground"
+            >
+              {copy.title}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-foreground/75 sm:text-sm">
+              {copy.intro}
             </p>
           </div>
+        </div>
+
+        {/* Switches ON / OFF */}
+        <div className="mt-5 space-y-3">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface/50 p-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-foreground">
+                  {copy.necessaryTitle}
+                </p>
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+                  {copy.alwaysOn}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-foreground/70">
+                {copy.necessaryDesc}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={true}
+              disabled
+              aria-label={copy.necessaryTitle}
+              className="relative inline-flex h-6 w-11 shrink-0 cursor-not-allowed items-center rounded-full bg-primary opacity-80"
+            >
+              <span className="inline-block h-4 w-4 translate-x-6 rounded-full bg-white shadow-xs" />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface/50 p-4">
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-foreground">
+                {copy.thirdPartyTitle}
+              </p>
+              <p className="mt-1 text-xs text-foreground/70">
+                {copy.thirdPartyDesc}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={thirdPartyEnabled}
+              aria-label={copy.thirdPartyTitle}
+              onClick={() => setThirdPartyEnabled((prev) => !prev)}
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                thirdPartyEnabled ? "bg-primary" : "bg-border"
+              }`}
+            >
+              <span
+                className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${
+                  thirdPartyEnabled ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        {mustAcceptWarning && (
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+            <AlertCircle
+              className="h-4 w-4 shrink-0 text-amber-600"
+              aria-hidden="true"
+            />
+            <p>{copy.warning}</p>
+          </div>
+        )}
+
+        <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href="/politica-cookies"
+            className="text-xs font-semibold text-primary underline hover:text-primary-dark"
+          >
+            {copy.policy}
+          </Link>
+
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => saveChoice("necessary")}
-              className="rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-surface-warm"
+              onClick={() =>
+                saveChoice(thirdPartyEnabled ? "all" : "necessary")
+              }
+              className="flex-1 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-surface-warm sm:flex-none"
             >
-              {copy.necessary}
+              {copy.saveBtn}
             </button>
             <button
               type="button"
               onClick={() => saveChoice("all")}
-              className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
+              className="flex-1 rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark sm:flex-none"
             >
-              {copy.acceptAll}
+              {copy.acceptAllBtn}
             </button>
           </div>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }
