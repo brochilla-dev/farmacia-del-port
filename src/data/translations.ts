@@ -59,7 +59,7 @@ export const HERO_TEXT: Record<
 > = {
   es: {
     badge: "+20 años de experiencia · C/ del Marqués de Campo, 66, Dénia",
-    headingPrefix: "Cuidamos de tu salud con cercanía en",
+    headingPrefix: "Trabajamos por tu salud en",
     description:
       "Porque tu salud nos importa. Atención farmacéutica cercana y personalizada en Dénia: ofertas, servicios de salud, dermocosmética y marcas de confianza.",
     ctaPrimary: "Enviar consulta o encargo",
@@ -81,7 +81,7 @@ export const HERO_TEXT: Record<
   },
   en: {
     badge: "20+ years of experience · C/ del Marqués de Campo, 66, Dénia",
-    headingPrefix: "Personalised healthcare and advice at",
+    headingPrefix: "Working for your health at",
     description:
       "Because your health matters to us. Friendly, expert pharmaceutical care in the heart of Dénia: seasonal offers, health services, dermocosmetics and trusted brands.",
     ctaPrimary: "Send enquiry or order",
