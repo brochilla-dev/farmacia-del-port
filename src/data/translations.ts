@@ -982,6 +982,22 @@ export const REVIEWS_TEXT: Record<
           "Muy profesionales y atentos. Se toman el tiempo de escucharte, analizar tu caso y ofrecerte el mejor asesoramiento. Un trato cercano y de confianza.",
         date: "Hace 7 meses",
       },
+      {
+        id: "rev-jesus",
+        author: "Jesús Ferrer Llanes",
+        rating: 5,
+        comment:
+          "Farmacia con mucho surtido, reformada y súper agradable.",
+        date: "Hace 5 meses",
+      },
+      {
+        id: "rev-nacho",
+        author: "Nacho Catala Broseta",
+        rating: 5,
+        comment:
+          "Muy buena experiencia en Farmacia del Port. Me atendió Manu y el trato fue excelente: súper amable, atenta y resolvió todas mis dudas con mucha paciencia. Totalmente recomendable.",
+        date: "Reciente",
+      },
     ],
   },
   en: {
@@ -1022,6 +1038,22 @@ export const REVIEWS_TEXT: Record<
         comment:
           "Very professional and attentive. They take the time to listen, analyse your case and offer the best advice. Warm, trustworthy care.",
         date: "7 months ago",
+      },
+      {
+        id: "rev-jesus",
+        author: "Jesús Ferrer Llanes",
+        rating: 5,
+        comment:
+          "Pharmacy with a wide range of products, newly renovated and super welcoming.",
+        date: "5 months ago",
+      },
+      {
+        id: "rev-nacho",
+        author: "Nacho Catala Broseta",
+        rating: 5,
+        comment:
+          "Great experience at Farmacia del Port. Manu looked after me and the service was excellent: super kind, attentive and answered all my questions with great patience. Highly recommended.",
+        date: "Recent",
       },
     ],
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Star, ExternalLink } from "lucide-react";
+import { Star, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { PHARMACY_INFO } from "@/data/pharmacy";
 import { REVIEWS_TEXT, type ReviewItem } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
@@ -29,6 +29,7 @@ export function ReviewsSection() {
   const [rating, setRating] = useState(3.9);
   const [totalReviews, setTotalReviews] = useState(21);
   const [liveReviews, setLiveReviews] = useState<ReviewItem[] | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -42,6 +43,7 @@ export function ReviewsSection() {
         }
         if (Array.isArray(data.reviews) && data.reviews.length > 0) {
           setLiveReviews(data.reviews);
+          setActiveIndex(0);
         }
       })
       .catch(() => {
@@ -54,15 +56,29 @@ export function ReviewsSection() {
 
   const averageStr = rating.toFixed(1).replace(".", lang === "es" ? "," : ".");
   const filledStars = Math.round(rating);
-  const displayedReviews = liveReviews ?? t.initialReviews;
+  const reviews = liveReviews ?? t.initialReviews;
+  const totalSlides = reviews.length;
 
-  // Estimación visual de barras acorde con la media actual
   const baseTotal =
     BASE_COUNTS[5] +
     BASE_COUNTS[4] +
     BASE_COUNTS[3] +
     BASE_COUNTS[2] +
     BASE_COUNTS[1];
+
+  function handlePrev() {
+    setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev + 1) % totalSlides);
+  }
+
+  // En escritorio mostramos 2 reseñas seguidas empezando por activeIndex
+  const visibleDesktop =
+    totalSlides > 1
+      ? [reviews[activeIndex % totalSlides], reviews[(activeIndex + 1) % totalSlides]]
+      : reviews;
 
   return (
     <section
@@ -150,43 +166,90 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {/* Reseñas destacadas de Google Maps */}
-        <div
-          className={`mt-6 grid gap-5 ${
-            displayedReviews.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
-          }`}
-        >
-          {displayedReviews.map((rev) => (
-            <article
-              key={rev.id}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs"
+        {/* Carrusel deslizante de reseñas con flechas */}
+        <div className="mt-8">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={lang === "en" ? "Previous review" : "Reseña anterior"}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-white text-foreground shadow-xs transition-colors hover:border-primary hover:bg-primary hover:text-white"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-0.5">
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star
-                        key={s}
-                        className={`h-4 w-4 ${
-                          s <= rev.rating
-                            ? "fill-amber-400 text-amber-400"
-                            : "text-border"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <span className="text-xs text-foreground/55">{rev.date}</span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-                  “{rev.comment}”
-                </p>
-              </div>
-              <p className="mt-4 text-xs font-bold text-primary">{rev.author}</p>
-            </article>
-          ))}
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            {/* Móvil: 1 tarjeta */}
+            <div className="min-w-0 flex-1 sm:hidden">
+              {reviews[activeIndex] && (
+                <ReviewCard review={reviews[activeIndex]} />
+              )}
+            </div>
+
+            {/* Ordenador / tablet: 2 tarjetas */}
+            <div className="hidden min-w-0 flex-1 gap-5 sm:grid sm:grid-cols-2">
+              {visibleDesktop.map((rev) => (
+                <ReviewCard key={rev.id} review={rev} />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={lang === "en" ? "Next review" : "Siguiente reseña"}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-white text-foreground shadow-xs transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {totalSlides > 1 && (
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {reviews.map((rev, idx) => (
+                <button
+                  key={rev.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`${idx + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === activeIndex
+                      ? "w-6 bg-primary"
+                      : "w-2 bg-border hover:bg-primary/40"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
+  );
+}
+
+function ReviewCard({ review }: { review: ReviewItem }) {
+  return (
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs">
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-0.5">
+            {[1, 2, 3, 4, 5].map((s) => (
+              <Star
+                key={s}
+                className={`h-4 w-4 ${
+                  s <= review.rating
+                    ? "fill-amber-400 text-amber-400"
+                    : "text-border"
+                }`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+          <span className="text-xs text-foreground/55">{review.date}</span>
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+          “{review.comment}”
+        </p>
+      </div>
+      <p className="mt-4 text-xs font-bold text-primary">{review.author}</p>
+    </article>
   );
 }
