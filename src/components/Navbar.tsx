@@ -176,7 +176,7 @@ export function Navbar() {
       {/* Panel dinámico superior de promos */}
       <Link
         href="/ofertas"
-        className="flex items-center justify-center gap-2 bg-foreground px-3 py-2 text-center text-[11px] font-semibold tracking-[0.14em] text-white transition-colors hover:bg-primary-dark"
+        className="flex items-center justify-center gap-1.5 bg-foreground px-3 py-2 text-center text-[10px] font-semibold tracking-[0.08em] text-white transition-colors hover:bg-primary-dark sm:gap-2 sm:text-[11px] sm:tracking-[0.14em]"
       >
         <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
         <span className="truncate">{BANNER_TEXT[lang]}</span>

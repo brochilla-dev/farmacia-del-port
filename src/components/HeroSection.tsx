@@ -24,7 +24,7 @@ export function HeroSection() {
       id="inicio"
       className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-24"
     >
-      {/* Foto de la farmacia de fondo difuminada hacia blanco a la izquierda */}
+      {/* Foto de la farmacia de fondo difuminada hacia blanco */}
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/espacio/fachada-marques-de-campo.jpeg"
@@ -32,9 +32,9 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-55 sm:opacity-75"
+          className="object-cover object-[78%_center] opacity-85 lg:object-center lg:opacity-75"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/75 lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:to-white/15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/55 to-white/90 lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:to-white/15" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
