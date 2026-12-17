@@ -876,6 +876,7 @@ export const FOOTER_TEXT: Record<
     hoursHeading: string;
     contactHeading: string;
     copyrightSuffix: string;
+    developedBy: string;
     legalNotice: string;
     privacy: string;
     cookies: string;
@@ -888,6 +889,7 @@ export const FOOTER_TEXT: Record<
     hoursHeading: "Horario",
     contactHeading: "Contacto",
     copyrightSuffix: "Web informativa sin venta online.",
+    developedBy: "Web desarrollada por Nacho Catalá",
     legalNotice: "Aviso legal",
     privacy: "Política de privacidad",
     cookies: "Política de cookies",
@@ -899,6 +901,7 @@ export const FOOTER_TEXT: Record<
     hoursHeading: "Opening hours",
     contactHeading: "Contact",
     copyrightSuffix: "Informational website (no online sales).",
+    developedBy: "Website developed by Nacho Catalá",
     legalNotice: "Legal notice",
     privacy: "Privacy policy",
     cookies: "Cookie policy",

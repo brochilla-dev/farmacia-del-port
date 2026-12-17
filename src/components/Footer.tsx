@@ -106,10 +106,13 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-foreground/65 sm:flex-row sm:items-center">
-          <p>
-            © {year} {PHARMACY_INFO.name} ({PHARMACY_INFO.city}).{" "}
-            {ft.copyrightSuffix}
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {year} {PHARMACY_INFO.name} ({PHARMACY_INFO.city}).{" "}
+              {ft.copyrightSuffix}
+            </p>
+            <p className="text-foreground/55">{ft.developedBy}</p>
+          </div>
           <div className="flex flex-wrap gap-4">
             <Link href="/aviso-legal" className="hover:text-primary">
               {ft.legalNotice}
