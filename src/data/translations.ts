@@ -964,14 +964,6 @@ export const REVIEWS_TEXT: Record<
     errorMissingStars: "Por favor, selecciona entre 1 y 5 estrellas.",
     initialReviews: [
       {
-        id: "rev-nacho",
-        author: "Nacho Catala Broseta",
-        rating: 5,
-        comment:
-          "Muy buena experiencia en Farmacia del Port. Me atendió Manu y el trato fue excelente: súper amable, atenta y resolvió todas mis dudas con mucha paciencia. Totalmente recomendable.",
-        date: "Reciente",
-      },
-      {
         id: "rev-huerta",
         author: "Huerta",
         rating: 5,
@@ -1013,14 +1005,6 @@ export const REVIEWS_TEXT: Record<
       "Thank you so much for your review! It has been added to our ratings.",
     errorMissingStars: "Please select between 1 and 5 stars.",
     initialReviews: [
-      {
-        id: "rev-nacho",
-        author: "Nacho Catala Broseta",
-        rating: 5,
-        comment:
-          "Great experience at Farmacia del Port. Manu looked after me and the service was excellent: super kind, attentive and answered all my questions with great patience. Highly recommended.",
-        date: "Recent",
-      },
       {
         id: "rev-huerta",
         author: "Huerta",

@@ -151,7 +151,11 @@ export function ReviewsSection() {
         </div>
 
         {/* Reseñas destacadas de Google Maps */}
-        <div className="mt-6 grid gap-5 sm:grid-cols-3">
+        <div
+          className={`mt-6 grid gap-5 ${
+            displayedReviews.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+          }`}
+        >
           {displayedReviews.map((rev) => (
             <article
               key={rev.id}
