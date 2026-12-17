@@ -49,10 +49,8 @@ export function HeroSection() {
             </div>
 
             <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              {t.headingPrefix}
-              <span className="mt-1 block text-primary">
-                {PHARMACY_INFO.name}
-              </span>
+              {t.headingPrefix}{" "}
+              <span className="text-primary">{PHARMACY_INFO.name}</span>
             </h1>
 
             <p className="mx-auto max-w-xl text-sm leading-relaxed text-foreground/85 sm:text-lg lg:mx-0">
