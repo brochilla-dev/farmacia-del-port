@@ -73,7 +73,7 @@ export const PHARMACY_INFO = {
   instagramUrl: "https://www.instagram.com/farmaciaelportdenia_/",
   instagramHandle: "@farmaciaelportdenia_",
   legalHolder: "Ldo. J. Ignacio Catalá Marrades (Col. 10495)",
-  nif: "00000000X (Pendiente)",
+  nif: "20007599Z",
 };
 
 export const NAV_LINKS = [
